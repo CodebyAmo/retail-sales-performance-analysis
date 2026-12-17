@@ -1,92 +1,94 @@
 # Retail Sales Performance Analysis
 
-**Level:** Beginner | **Tools:** Microsoft Power BI, Power Query, Excel/CSV
+**Tools:** Microsoft Power BI, Power Query, DAX and CSV
 
-## Project overview
-This self-directed portfolio project analyses a fictional South African retail business's 2025 sales. It explores revenue, profit, units sold, product categories, sales regions and sales channels.
+## Project Overview
 
-The dataset is synthetic and created for learning and demonstration. It does not represent a real company or actual customer transactions.
+This project focuses on the analysis of retail sales data for a fictional South African retail business. The objective is to examine sales performance, profitability and product performance across different regions and sales channels.
 
-## Business questions
-1. What are total revenue and total profit?
-2. Which product categories generate the most revenue?
-3. Which regions contribute the most sales?
-4. How do sales change over the months?
-5. Which sales channel contributes more revenue?
+The analysis demonstrates fundamental data preparation, data cleaning and analytical techniques used to support business reporting and decision-making.
 
-## Dataset
-- `data/retail_sales_raw.csv`: 180 generated rows, including a small number of deliberate data-quality issues for cleaning practice.
-- `data/retail_sales_clean.csv`: cleaned and analysis-ready version.
-- `data/data_dictionary.csv`: column descriptions and suggested data types.
+## Business Objectives
 
-Currency values are in South African rand (R).
+The project explores the following business questions:
 
-## Data preparation
-The raw file contains examples of inconsistent capitalisation and spacing, mixed data types, a missing region, a missing quantity, a differently formatted date and a duplicate order ID.
+1. What is the overall revenue and profit generated?
+2. Which product categories contribute the most to revenue?
+3. Which regions generate the highest sales?
+4. How does sales performance change over time?
+5. How do online and in-store sales compare?
 
-Cleaning decisions applied in the supplied clean file:
-- Standardised text spacing and capitalisation.
-- Converted date, quantity and price/cost columns to appropriate types.
-- Replaced a missing region with `Unknown` rather than guessing the region.
-- Replaced one missing quantity with 1 for this demonstration. In a real project, confirm the business rule with the data owner before imputing values.
-- Removed duplicate OrderID records, keeping the first occurrence.
-- Calculated Revenue, Cost, Profit and Profit Margin.
+## Dataset Description
 
-**Important:** Review these decisions and explain them in your own words. Alternative choices may be more appropriate in a real business context.
+The dataset contains 180 retail sales records covering the 2025 calendar year.
 
-## How to reproduce in Power BI
-1. Open Power BI Desktop.
-2. Select **Get data > Text/CSV**.
-3. Import `data/retail_sales_raw.csv`.
-4. Select **Transform Data** to open Power Query.
-5. Inspect column quality, distribution and profile.
-6. Apply the cleaning steps described above. The example M script is in `power_bi/power_query_example.pq`; update its file path before using it.
-7. Select **Close & Apply**.
-8. Create the DAX measures in `power_bi/measures.dax`. If your table name differs, update the table references.
-9. Build the report page using the suggested layout below.
+It includes the following information:
 
-## Suggested report layout
-- KPI cards: Total Revenue, Total Profit, Units Sold, Number of Orders.
-- Line chart: Revenue by OrderDate (use month on the axis).
-- Bar chart: Revenue by Category.
-- Bar or column chart: Revenue by Region.
-- Donut chart: Revenue by SalesChannel.
-- Slicers: Category, Region and SalesChannel.
+- Order identification and transaction dates.
+- Product names and categories.
+- Sales regions.
+- Sales channels.
+- Quantities sold.
+- Unit selling prices and costs.
 
-Format revenue and profit as South African rand (R). Format Profit Margin % as a percentage.
+The dataset is synthetically generated for analytical and educational purposes. All monetary values are expressed in South African Rand (ZAR).
 
-## DAX measures
-See `power_bi/measures.dax` for:
-- Total Revenue
-- Total Profit
-- Units Sold
-- Number of Orders
-- Profit Margin %
-- Average Order Value
+## Data Preparation and Cleaning
 
-## Key interpretation prompts
-After building the report, write 3–5 observations based on what your visuals actually show. For example:
-- Which category has the highest revenue?
-- Does the region with the highest revenue also have the highest profit?
-- Are there noticeable monthly peaks or dips?
-- Does one channel contribute a larger share of revenue?
+The raw dataset was prepared for analysis through the following processes:
 
-Do not copy example claims without checking the report. The values are generated and your findings should come from your own Power BI results.
+- Standardisation of text values, including spacing and capitalisation.
+- Identification and removal of duplicate order records.
+- Correction of inconsistent data types.
+- Identification and treatment of missing values.
+- Standardisation of date formats.
+- Calculation of revenue, cost, profit and profit margin.
 
-## Limitations
-- Synthetic data, not real business data.
-- Only 180 generated records.
-- No customer-level analysis.
-- The missing-value and duplicate-handling rules are simplified for a beginner exercise.
-- The dataset covers one calendar year only.
+Both the original and cleaned datasets are included to demonstrate the data preparation process.
 
-## Suggested GitHub repository description
-Beginner Power BI project analysing fictional retail sales data, including Power Query data cleaning, DAX measures and an interactive sales performance dashboard.
+## Key Performance Indicators
 
-## Suggested resume/portfolio wording
-**Retail Sales Performance Analysis | Power BI, Power Query, DAX**
-- Prepared and cleaned a small retail sales dataset by standardising fields, correcting data types and addressing duplicate and missing records.
-- Developed basic DAX measures to analyse revenue, profit, sales volume and order value.
-- Designed an interactive report to explore sales performance by product category, region, channel and month.
+The analysis focuses on the following measures:
 
-Only use the resume wording once you have completed and checked the Power BI report yourself. Be prepared to explain the dataset's synthetic nature and the decisions you made.
+| Metric | Description |
+|---|---|
+| Total Revenue | Total sales generated |
+| Total Profit | Revenue less total costs |
+| Units Sold | Total quantity of products sold |
+| Number of Orders | Distinct number of transactions |
+| Profit Margin | Profit expressed as a percentage of revenue |
+| Average Order Value | Average revenue generated per order |
+
+## Repository Structure
+
+```text
+retail-sales-performance-analysis/
+│
+├── data/
+│   ├── retail_sales_raw.csv
+│   ├── retail_sales_clean.csv
+│   ├── data_dictionary.csv
+│   └── project_summary.txt
+│
+├── power_bi/
+│   ├── measures.dax
+│   └── power_query_example.pq
+│
+├── images/
+│   └── monthly_revenue_reference.png
+│
+└── README.md
+```
+
+## Tools and Technologies
+
+- **Microsoft Power BI:** Data analysis and visualisation.
+- **Power Query:** Data cleaning and transformation.
+- **DAX:** Creation of analytical measures.
+- **CSV:** Data storage and preparation.
+
+## Project Scope and Limitations
+
+This project uses a relatively small synthetic dataset and focuses on fundamental retail sales analysis. The dataset covers one calendar year and does not contain customer-level information.
+
+The project provides a practical demonstration of introductory data analytics concepts, including data quality assessment, transformation and the calculation of business performance indicators.
