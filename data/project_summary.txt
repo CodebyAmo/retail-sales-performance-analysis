@@ -1,0 +1,8 @@
+Dataset summary
+Raw rows: 180
+Cleaned rows: 179
+Columns in cleaned dataset: 13
+Total revenue (cleaned): R12,561.22
+Total profit (cleaned): R6,630.22
+Units sold (cleaned): 826
+Orders (cleaned): 179

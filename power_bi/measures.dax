@@ -1,0 +1,12 @@
+-- Create these measures after loading retail_sales_clean.csv
+Total Revenue = SUM(retail_sales_clean[Revenue])
+
+Total Profit = SUM(retail_sales_clean[Profit])
+
+Units Sold = SUM(retail_sales_clean[Quantity])
+
+Number of Orders = DISTINCTCOUNT(retail_sales_clean[OrderID])
+
+Profit Margin % = DIVIDE([Total Profit], [Total Revenue], 0)
+
+Average Order Value = DIVIDE([Total Revenue], [Number of Orders], 0)

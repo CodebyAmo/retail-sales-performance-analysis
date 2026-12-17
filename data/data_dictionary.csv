@@ -1,0 +1,14 @@
+Column,Description,Suggested Power BI data type
+OrderID,Unique order reference,Text
+OrderDate,Date the order was placed,Date
+Product,Product name,Text
+Category,Product category,Text
+Region,Sales region in South Africa; Unknown indicates missing source value,Text
+SalesChannel,In-store or Online,Text
+Quantity,Units sold,Whole number
+UnitPrice,Selling price per unit after discount (R),Decimal number
+UnitCost,Cost per unit (R),Decimal number
+Revenue,Quantity multiplied by UnitPrice (R),Decimal number
+Cost,Quantity multiplied by UnitCost (R),Decimal number
+Profit,Revenue less Cost (R),Decimal number
+ProfitMargin,Profit divided by Revenue,Decimal number
